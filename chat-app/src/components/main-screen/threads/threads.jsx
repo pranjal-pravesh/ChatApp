@@ -58,11 +58,11 @@ export function Threads(){
         //Custom badge for displaying number of unseen messages
         function CustomBadge(){
             var unreadMessages = parseInt(prop.unreadMessages)
-            return (unreadMessages!==0?<span style={{borderRadius:'8px', 
+            return (unreadMessages!==0?<span style={{borderRadius:'9px', 
                                 backgroundColor:'#4cb5f9', 
-                                fontSize:'12px', 
-                                minWidth:'16px',
-                                height:'16px',
+                                fontSize:'13px', 
+                                minWidth:'18px',
+                                height:'18px',
                                 display:'flex',
                                 justifyContent:'center',
                                 paddingRight:`${unreadMessages>9?'4px': null}`,
@@ -104,7 +104,7 @@ export function Threads(){
         return( 
             
             <Stack sx={{width:'calc(90% + 6px)',
-                        height:'60px', 
+                        height:'70px', 
                         marginLeft:'5%', 
                         marginTop: '5px', 
                         // background: isHovered?'#72727233':null,
@@ -122,16 +122,16 @@ export function Threads(){
                         onMouseLeave={handleMouseLeave}
                         onClick={()=>setSelectedThread(prop.id)}>
 
-                <Avatar src={prop.profilePic}/>
+                <Avatar sx={{height:'50px', width:'50px'}} src={prop.profilePic} />
                 
-                <Stack sx={{height:'40px', fontSize:'15px', width:'75%', marginLeft:'5%', fontFamily:'Roboto', alignItems:'center'}}>
+                <Stack sx={{height:'50px', fontSize:'16px', width:'75%', marginLeft:'5%', fontFamily:'Roboto', alignItems:'center'}}>
 
                     <Stack sx={{height:'50%', width:'100%', marginBottom:'2px', justifyContent:'space-between'}} direction='row'>
                         <p style={{color:theme==='light'?'black':'white'}}>{prop.name}</p>
-                        <p style={{color:'grey', fontSize:'10px', display:'flex', alignItems:'center'}}>{prop.lastMessageTime}</p>                        
+                        <p style={{color:'grey', fontSize:'11px', display:'flex', alignItems:'center'}}>{prop.lastMessageTime}</p>                        
                     </Stack>
 
-                    <Stack sx={{height:'50%', width:'100%', fontSize:'12px', color:'grey', justifyContent:'space-between'}} direction='row'>
+                    <Stack sx={{height:'50%', width:'100%', fontSize:'14px', color:'grey', justifyContent:'space-between'}} direction='row'>
                         <p>{displayLastMessage(prop.lastMessage)}</p>
                         <CustomBadge/>
                     </Stack>
@@ -141,9 +141,9 @@ export function Threads(){
     }
 
     return (
-    <Stack sx={{height:'100svh', width:'300px',flexShrink:'0', 
+    <Stack sx={{height:'100svh', width:'350px',flexShrink:'0', 
                 backgroundColor:theme==='dark'?'#282828':'rgb(251, 251, 251)',
-                transition:'background-color 500ms'}}>
+                transition:'background-color 200ms'}}>
         <Box>
             <Typography variant="h5" sx={{marginLeft:'10%', marginTop:'20px', color:`${theme==='dark'?'white':'black'}`}}>Chats</Typography>
             <Searchbar/>
